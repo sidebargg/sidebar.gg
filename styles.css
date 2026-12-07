@@ -193,7 +193,7 @@ header.top nav a.pill:hover { background: #fff; border-color: rgba(8, 8, 26, 0.3
 }
 .menubar div { display: flex; align-items: center; gap: 16px; }
 .menubar b { font-weight: 600; color: rgba(255, 255, 255, 0.96); }
-.menubar .clock { gap: 11px; margin-right: 346px; font-variant-numeric: tabular-nums; font-size: 11px; }
+.menubar .clock { gap: 11px; margin-right: 366px; font-variant-numeric: tabular-nums; font-size: 11px; }
 
 .work {
     position: absolute;
@@ -260,91 +260,18 @@ header.top nav a.pill:hover { background: #fff; border-color: rgba(8, 8, 26, 0.3
 .work .page .cards i { height: 6px; margin: 0; }
 .work .page .cards b { height: 11px; margin: 0; }
 
-/* The panel. It stands 48px proud of the desk: in the app it floats over everything. */
+/* The panel: a photograph of the app. It stands 48px proud of the desk, as in the app it
+   floats over everything. */
 .panel {
     position: absolute;
     z-index: 10;
     top: -48px;
     right: 30px;
-    width: 314px;
-    height: 564px;
-    border-radius: 22px;
-    background:
-        radial-gradient(120% 65% at 12% 0%, rgba(142, 155, 255, 0.14) 0%, rgba(61, 75, 255, 0.03) 42%, rgba(8, 13, 24, 0) 70%),
-        linear-gradient(162deg, rgba(24, 30, 54, 0.93) 0%, rgba(13, 17, 34, 0.96) 48%, rgba(8, 10, 24, 0.98) 100%);
-    -webkit-backdrop-filter: blur(28px) saturate(140%);
-    backdrop-filter: blur(28px) saturate(140%);
-    border: 1px solid rgba(255, 255, 255, 0.17);
-    box-shadow:
-        0 0 0 1px rgba(4, 7, 13, 0.34),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        0 34px 72px -12px rgba(8, 13, 24, 0.48),
-        0 14px 30px -8px rgba(8, 13, 24, 0.3),
-        0 2px 6px rgba(8, 13, 24, 0.18);
-    padding: 15px 16px 13px;
-    display: flex;
-    flex-direction: column;
-    color: #f1f5f9;
-    text-align: left;
-    letter-spacing: -0.015em;
+    width: 340px;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 30px 44px rgba(8, 13, 24, 0.42)) drop-shadow(0 6px 12px rgba(8, 13, 24, 0.22));
 }
-.panel > b { font-size: 16px; font-weight: 600; letter-spacing: -0.025em; padding: 1px 2px 10px; }
-.panel .row {
-    display: grid;
-    grid-template-columns: 28px minmax(0, 1fr) 50px 68px;
-    align-items: center;
-    column-gap: 9px;
-    height: 46px;
-    padding: 0 2px;
-}
-.panel .row + .row { border-top: 1px solid rgba(255, 255, 255, 0.045); }
-.panel .chip {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10px;
-    font-weight: 600;
-    color: #e2e8f0;
-    background: linear-gradient(145deg, #3d4559, #272d3d);
-    border: 1px solid rgba(255, 255, 255, 0.11);
-}
-.panel .what { min-width: 0; display: flex; flex-direction: column; gap: 1.5px; line-height: 1.15; }
-.panel .what b { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.panel .what b small {
-    font-size: 8.5px;
-    letter-spacing: 0.03em;
-    color: #94a3b8;
-    background: rgba(255, 255, 255, 0.075);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 1px 4px;
-    border-radius: 4px;
-    margin-left: 4px;
-    vertical-align: 1px;
-}
-.panel .what span { font-size: 10.6px; color: #8e9bb0; }
-.panel svg.spark { width: 50px; height: 22px; display: block; overflow: visible; fill: none; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
-.panel .up svg.spark { stroke: var(--up); }
-.panel .down svg.spark { stroke: var(--down); }
-.panel .price { text-align: right; display: flex; flex-direction: column; gap: 1.5px; font-variant-numeric: tabular-nums; line-height: 1.15; }
-.panel .price b { font-size: 12.5px; font-weight: 600; }
-.panel .price span { font-size: 10.6px; font-weight: 500; }
-.panel .up .price span { color: var(--up); }
-.panel .down .price span { color: var(--down); }
-.panel .more { padding: 12px 2px 6px; font-size: 11px; color: #8290a6; }
-.panel .foot {
-    margin-top: auto;
-    padding-top: 10px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 10.5px;
-    color: #6b788e;
-}
-.panel .foot span:first-child { display: inline-flex; align-items: center; gap: 5px; font-weight: 500; color: #94a3b8; }
 
 /* Sections under the hero */
 section { padding: 96px 0 0; }
@@ -354,10 +281,35 @@ h2.serif { font-size: clamp(40px, 5.4vw, 60px); }
 
 .kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 14px; }
 
-.features { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 40px; margin-top: 40px; border-top: 1px solid var(--hairline); }
-.features div { padding: 26px 0 30px; border-bottom: 1px solid var(--hairline); }
-.features h3 { font: 400 27px/1.1 var(--serif); letter-spacing: -0.015em; margin-bottom: 8px; }
+.features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 44px 32px; margin-top: 40px; }
+.features h3 { font: 400 27px/1.1 var(--serif); letter-spacing: -0.015em; margin: 20px 0 8px; }
 .features p { color: var(--ink-secondary); font-size: 15px; max-width: 34em; }
+.features + .small { margin-top: 30px; }
+
+/* A photograph of the app, at the size it is on a Mac, on a mat of its own. */
+.shot {
+    position: relative;
+    height: 420px;
+    border-radius: 18px;
+    border: 1px solid var(--hairline);
+    background: #eaeae4;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.shot img { display: block; max-width: calc(100% - 40px); height: auto; filter: drop-shadow(0 22px 32px rgba(8, 8, 26, 0.26)) drop-shadow(0 3px 8px rgba(8, 8, 26, 0.14)); }
+/* Cut from a longer window where one of its lines ends. */
+.shot img.cut { border-radius: 0 0 20px 20px; }
+/* Too tall for the mat: one shows its head and runs off the bottom, one its foot and runs off the top. */
+.shot.head { align-items: flex-start; }
+.shot.head img { margin-top: 38px; }
+.shot.foot { align-items: flex-end; }
+.shot.foot img { margin-bottom: 34px; }
+/* Two pictures made for posting, one over the other. */
+.shot.pair img { position: absolute; border-radius: 16px; filter: none; box-shadow: 0 24px 46px -10px rgba(8, 8, 26, 0.4); }
+.shot.pair img:first-child { width: 54%; left: 8%; top: 34px; transform: rotate(-3deg); }
+.shot.pair img:last-child { width: 58%; right: 7%; bottom: 36px; transform: rotate(3deg); }
 
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
 .split div + div p { color: var(--ink-secondary); font-size: 17px; max-width: 30em; }
@@ -418,7 +370,7 @@ main.prose .small { font-size: 13.5px; margin-top: 16px; }
     .work .page { padding: 26px 32px; }
     .panel { right: 22px; }
     .margin-note { right: 52px; }
-    .menubar .clock { margin-right: 334px; }
+    .menubar .clock { margin-right: 358px; }
 }
 
 /* Narrower than a small laptop: the document gives way and the panel takes the middle. */
@@ -430,12 +382,14 @@ main.prose .small { font-size: 13.5px; margin-top: 16px; }
     .scene { margin-top: 104px; }
     .margin-note { right: 50%; transform: translateX(50%); top: -90px; align-items: center; }
     .margin-note svg { margin-right: 0; }
-    .desk { height: 560px; }
+    .desk { height: 420px; }
     .work, .menubar .clock span { display: none; }
     .menubar .clock { margin-right: 0; }
     .panel { right: 50%; transform: translateX(50%); top: -34px; max-width: calc(100% - 24px); }
     section { padding-top: 72px; }
-    .features { grid-template-columns: 1fr; }
+    .features { grid-template-columns: 1fr; gap: 36px; }
+    .shot { height: 380px; }
+    .shot img { max-width: calc(100% - 28px); }
     .split { grid-template-columns: 1fr; gap: 22px; }
     .closing { padding-bottom: 72px; }
     .prose td:first-child { white-space: normal; }
