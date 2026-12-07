@@ -127,6 +127,20 @@
             <img class="panel" src="/img/app/panel.webp" width="400" height="474" alt="">
         </div>
 
+        <!-- The launch film: wide, or square on a phone. It plays without sound while it is on
+             screen, and the button starts it again with sound. -->
+        <section id="film">
+            <p class="kicker">The film</p>
+            <h2 class="serif">The whole idea, <em>in 18 seconds.</em></h2>
+            <div class="film">
+                <video controls muted loop playsinline preload="none" aria-label="The sidebar film, 18 seconds long: the panel beside a document, its list of markets, the news and the calendar under it, a price alert, and the pictures it makes for posting.">
+                    <source src="/video/film-square.mp4" type="video/mp4" media="(max-width: 700px)">
+                    <source src="/video/film-wide.mp4" type="video/mp4">
+                </video>
+            </div>
+            <p class="film-bar"><button class="button quiet" type="button" aria-pressed="false" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2h2.3L8 3.4v9.2L4.8 9.8H2.5z" fill="currentColor"/><path d="M10.6 5.6a3.4 3.4 0 0 1 0 4.8M12.6 3.8a6 6 0 0 1 0 8.4"/></svg><span>Play with sound</span></button></p>
+        </section>
+
         <section id="features">
             <p class="kicker">What it does</p>
             <h2 class="serif">One glance, <em>then back to work.</em></h2>
@@ -166,5 +180,26 @@
         <span>Sidebar is not affiliated with X, Yahoo, or any exchange or data source it reads.</span>
     </footer>
 </div>
+<script>
+// The film plays, silent, while it is on screen. Someone who asked their Mac for less motion
+// starts it themselves, with the browser's own controls, and so does anyone without scripts.
+(() => {
+    const film = document.querySelector(".film video"), sound = document.querySelector(".film-bar button");
+    if (!film || !sound || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    film.controls = false;
+    sound.hidden = false;
+    const play = () => film.play().catch((error) => {
+        // A browser that won't start it unasked (an iPhone saving its battery, say) shows its controls.
+        if (error.name === "NotAllowedError") { film.controls = true; sound.hidden = true; }
+    });
+    new IntersectionObserver(([entry]) => { entry.isIntersecting ? play() : film.pause(); }, { threshold: 0.4 }).observe(film);
+    sound.addEventListener("click", () => {
+        film.muted = !film.muted;
+        if (!film.muted) { film.currentTime = 0; play(); }
+        sound.setAttribute("aria-pressed", String(!film.muted));
+        sound.querySelector("span").textContent = film.muted ? "Play with sound" : "Sound off";
+    });
+})();
+</script>
 </body>
 </html>

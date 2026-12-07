@@ -281,6 +281,23 @@ h2.serif { font-size: clamp(40px, 5.4vw, 60px); }
 
 .kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 14px; }
 
+/* The film, on a mat like the photographs'. Until it has loaded, the mat shows one frame of it. */
+.film {
+    margin-top: 40px;
+    aspect-ratio: 16 / 9;
+    border-radius: 18px;
+    border: 1px solid var(--hairline);
+    background: var(--paper) url(/img/film-wide.webp) center / cover no-repeat;
+    overflow: hidden;
+}
+.film video { display: block; width: 100%; height: 100%; }
+/* On a phone the heading breaks before its second half, not inside it. */
+#film h2 em { white-space: nowrap; }
+.film-bar { margin-top: 16px; }
+.film-bar .button { height: 38px; padding: 0 18px 0 15px; font-family: inherit; font-size: 13.5px; border: 0; cursor: pointer; }
+.film-bar .button[hidden] { display: none; }
+.film-bar .button svg { width: 15px; height: 15px; margin-top: 0; }
+
 .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 44px 32px; margin-top: 40px; }
 .features h3 { font: 400 27px/1.1 var(--serif); letter-spacing: -0.015em; margin: 20px 0 8px; }
 .features p { color: var(--ink-secondary); font-size: 15px; max-width: 34em; }
@@ -388,12 +405,18 @@ main.prose .small { font-size: 13.5px; margin-top: 16px; }
     .panel { right: 50%; transform: translateX(50%); top: -34px; max-width: calc(100% - 24px); }
     section { padding-top: 72px; }
     .features { grid-template-columns: 1fr; gap: 36px; }
+    .film { margin-top: 30px; }
     .shot { height: 380px; }
     .shot img { max-width: calc(100% - 28px); }
     .split { grid-template-columns: 1fr; gap: 22px; }
     .closing { padding-bottom: 72px; }
     .prose td:first-child { white-space: normal; }
     footer span { margin-left: 0; }
+}
+
+/* A phone gets the square film. The same width is in the film's <source>. */
+@media (max-width: 700px) {
+    .film { aspect-ratio: 1; background-image: url(/img/film-square.webp); }
 }
 
 @media (prefers-reduced-motion: reduce) {
