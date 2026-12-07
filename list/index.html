@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Sidebar list</title>
+<meta name="description" content="A list of tickers shared from Sidebar. Open it in the app to add it to yours.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="A list shared from Sidebar">
+<meta property="og:description" content="Open it in Sidebar to follow the same tickers.">
+<meta property="og:image" content="https://sidebar.gg/img/card.jpg">
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="wrap">
+    <header class="top">
+        <a class="brand" href="/"><img src="/img/icon.png" alt="">Sidebar</a>
+        <nav><a href="/trust/">What it connects to</a></nav>
+    </header>
+
+    <main class="prose">
+        <h1 id="title">A shared list</h1>
+        <p class="lede" id="summary">Reading the link…</p>
+        <div class="list" id="rows" hidden></div>
+        <div class="actions">
+            <a class="button" id="open" hidden>Open in Sidebar</a>
+            <a class="button quiet" href="/">Get Sidebar</a>
+        </div>
+        <p class="small" id="note" hidden>Sidebar shows the list first. Nothing is added until you choose to add it. The list is in the part of the link after #, which your browser doesn't send to this site.</p>
+        <noscript><p>This page needs JavaScript to read the list in the link.</p></noscript>
+    </main>
+
+    <footer>
+        <a href="/">Home</a>
+        <a href="/trust/">What it connects to</a>
+    </footer>
+</div>
+<script src="/list/list.js"></script>
+</body>
+</html>

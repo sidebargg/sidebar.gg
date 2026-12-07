@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Sidebar connects to</title>
+<meta name="description" content="What Sidebar keeps on your Mac, every service it connects to and why, and how signing in to X works.">
+<meta property="og:title" content="What Sidebar connects to">
+<meta property="og:description" content="No account, nothing collected. Every service Sidebar connects to, and why.">
+<meta property="og:image" content="https://sidebar.gg/img/card.jpg">
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="wrap">
+    <header class="top">
+        <a class="brand" href="/"><img src="/img/icon.png" alt="">Sidebar</a>
+        <nav><a href="/">Home</a></nav>
+    </header>
+
+    <main class="prose">
+        <h1>What Sidebar connects to</h1>
+        <p class="lede">Sidebar has no account, no analytics and no server of its own that the app reports to. This page lists what stays on your Mac and every service the app talks to.</p>
+
+        <h2>What stays on your Mac</h2>
+        <ul>
+            <li>Your lists, positions, alerts and settings are saved in a file in your Library folder. They are never uploaded.</li>
+            <li>Sidebar sends no usage statistics and no crash reports.</li>
+            <li>A list link holds the list's name and its tickers. It holds no positions and no alerts.</li>
+            <li>A picture you copy shows amounts and profit only if you choose to show them.</li>
+        </ul>
+
+        <h2>What it connects to</h2>
+        <p>To show a price, your Mac asks a public source for it directly. As with any website, that source sees your IP address and which ticker was asked for. Sidebar sends nothing else: no name, no account, no identifier.</p>
+        <table>
+            <tr><th>For</th><th>Service</th></tr>
+            <tr><td>Stocks, funds, indexes, futures, currencies</td><td>Yahoo Finance</td></tr>
+            <tr><td>Crypto</td><td>Binance, Coinbase, OKX, CoinGecko</td></tr>
+            <tr><td>Perps</td><td>Hyperliquid</td></tr>
+            <tr><td>On-chain tokens</td><td>DexScreener, GeckoTerminal, and Robinhood Chain's public node</td></tr>
+            <tr><td>Prediction markets</td><td>Polymarket, Kalshi</td></tr>
+            <tr><td>News</td><td>Yahoo Finance's headline feeds</td></tr>
+            <tr><td>Earnings and the economic calendar</td><td>Nasdaq</td></tr>
+            <tr><td>Ticker icons</td><td>The sources above, and Financial Modeling Prep for stock logos</td></tr>
+            <tr><td>X</td><td>x.com, only if you open the X pane</td></tr>
+            <tr><td>Updates</td><td>GitHub, to see whether a newer version exists</td></tr>
+        </table>
+        <p>A source is contacted only for what your list and the panes you open need. While your Mac or its displays sleep, nothing is asked for.</p>
+
+        <h2>Signing in to X</h2>
+        <ul>
+            <li>The X pane is X's own website, shown in the web view Apple builds into macOS.</li>
+            <li>You sign in on X's page. Sidebar never sees or stores your password.</li>
+            <li>macOS keeps the session for Sidebar alone, apart from Safari and other apps.</li>
+            <li>Sidebar doesn't read your timeline and doesn't post, like or follow. It only tells X's page which view to show: Home, Breaking, or a search for a ticker.</li>
+        </ul>
+
+        <h2>Opening a shared list</h2>
+        <p>A link to a list opens a page on this site that shows what is in it. Nothing is added to your list until you choose to add it inside the app.</p>
+
+        <h2>Not advice</h2>
+        <p>Market data comes from public sources and can be delayed or wrong. Accounts in the Breaking view relay headlines that are sometimes false, so confirm before you trade. Sidebar isn't investment advice.</p>
+    </main>
+
+    <footer>
+        <a href="/">Home</a>
+        <span>Sidebar is not affiliated with X, Yahoo, or any exchange or data source it reads.</span>
+    </footer>
+</div>
+</body>
+</html>

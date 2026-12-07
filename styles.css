@@ -1,0 +1,113 @@
+:root {
+    --bg: #0b0f17;
+    --panel: #121826;
+    --line: rgba(255, 255, 255, 0.09);
+    --text: #f2f4f8;
+    --muted: #9aa3b5;
+    --up: #4cd675;
+    --accent: #5b9dff;
+    color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    background: radial-gradient(1200px 700px at 15% -10%, #16233f 0%, rgba(22, 35, 63, 0) 60%), var(--bg);
+    background-repeat: no-repeat;
+    color: var(--text);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+header.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 0;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 650; font-size: 18px; }
+.brand:hover { text-decoration: none; }
+.brand img { width: 30px; height: 30px; border-radius: 7px; }
+
+nav a { color: var(--muted); margin-left: 22px; font-size: 15px; }
+nav a:hover { color: var(--text); text-decoration: none; }
+
+.hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; padding: 48px 0 72px; }
+
+h1 { font-size: clamp(38px, 6vw, 60px); line-height: 1.04; letter-spacing: -0.03em; margin: 0 0 18px; font-weight: 720; }
+h2 { font-size: 26px; letter-spacing: -0.02em; margin: 0 0 14px; }
+h3 { font-size: 17px; margin: 0 0 6px; }
+
+.lede { font-size: 20px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
+
+.button {
+    display: inline-block;
+    padding: 13px 22px;
+    border-radius: 12px;
+    background: var(--text);
+    color: #0b0f17;
+    font-weight: 650;
+    font-size: 16px;
+}
+.button:hover { text-decoration: none; background: #fff; }
+.button.waiting { background: rgba(255, 255, 255, 0.1); color: var(--muted); cursor: default; }
+.button.quiet { background: rgba(255, 255, 255, 0.1); color: var(--text); }
+
+.small { font-size: 14px; color: var(--muted); margin-top: 12px; }
+
+.shot { width: 100%; height: auto; display: block; border-radius: 22px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); }
+
+section { padding: 56px 0; border-top: 1px solid var(--line); }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+.prose { max-width: 720px; }
+main.prose { padding: 28px 0 56px; }
+.prose p, .prose li { color: #cfd5e1; }
+.prose h2 { margin-top: 44px; }
+.prose ul { padding-left: 20px; }
+.prose li { margin: 6px 0; }
+.prose table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15.5px; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+.prose th { color: var(--muted); font-weight: 600; }
+.prose td:first-child { white-space: nowrap; color: var(--text); }
+
+kbd {
+    font: inherit;
+    font-size: 0.9em;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--line);
+}
+
+footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--muted); font-size: 14px; }
+footer a { color: var(--muted); margin-right: 18px; }
+
+/* A shared list */
+.list { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 8px 20px; margin: 22px 0; max-width: 560px; }
+.list .row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.list .row:last-child { border-bottom: 0; }
+.list .symbol { font-weight: 650; overflow-wrap: anywhere; }
+.list .name { color: var(--muted); text-align: right; overflow-wrap: anywhere; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; padding-top: 24px; gap: 32px; }
+    .grid { grid-template-columns: 1fr; }
+    nav a { margin-left: 16px; }
+    .prose td:first-child { white-space: normal; }
+}
