@@ -90,7 +90,30 @@
     rows.hidden = false;
 
     var open = document.getElementById("open");
-    open.href = appLink(list);
+    var note = document.getElementById("note");
+    var agent = navigator.userAgent;
+    // An iPad says it is a Mac; its touch screen says otherwise.
+    var onPhone = /iPhone|iPad|iPod|Android/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
+    if (onPhone) {
+        // Sidebar is a Mac app: a phone has nothing to open the list with, and its browser
+        // answers an app link with an error. The link goes to the Mac instead, through the
+        // phone's own share sheet, or the clipboard where there is none.
+        open.textContent = "Send to your Mac";
+        open.href = "#";
+        open.setAttribute("role", "button");
+        note.textContent = "Sidebar is a free Mac app. Send this link to your Mac and open it there to add the list.";
+        open.addEventListener("click", function (event) {
+            event.preventDefault();
+            var page = { title: document.title, url: location.href };
+            if (navigator.share) {
+                navigator.share(page).catch(function () { /* Closing the share sheet is not a failure. */ });
+            } else if (navigator.clipboard) {
+                navigator.clipboard.writeText(page.url).then(function () { note.textContent = "Link copied. Open it on your Mac to add the list."; }, function () {});
+            }
+        });
+    } else {
+        open.href = appLink(list);
+    }
     open.hidden = false;
-    document.getElementById("note").hidden = false;
+    note.hidden = false;
 }());
