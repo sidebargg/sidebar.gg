@@ -7,13 +7,6 @@
     src: url("/fonts/instrument-serif.woff2") format("woff2");
 }
 @font-face {
-    font-family: "Instrument Serif";
-    font-style: italic;
-    font-weight: 400;
-    font-display: swap;
-    src: url("/fonts/instrument-serif-italic.woff2") format("woff2");
-}
-@font-face {
     font-family: "Inter";
     font-style: normal;
     font-weight: 400 650;
@@ -114,7 +107,8 @@ header.top nav a.pill:hover { background: #fff; border-color: rgba(8, 8, 26, 0.3
     letter-spacing: -0.028em;
 }
 .headline span { display: block; }
-.headline em, .serif em { font-style: italic; color: var(--blue-deep); padding-right: 0.04em; }
+/* The second half of a headline is set apart by colour alone. The site uses no italics. */
+.headline em, .serif em { font-style: normal; color: var(--blue-deep); }
 
 .hero .lede {
     max-width: 500px;
@@ -159,7 +153,7 @@ header.top nav a.pill:hover { background: #fff; border-color: rgba(8, 8, 26, 0.3
     gap: 4px;
     z-index: 12;
     pointer-events: none;
-    font: italic 20px/1 var(--serif);
+    font: 400 20px/1 var(--serif);
     color: var(--ink-secondary);
     white-space: nowrap;
 }
