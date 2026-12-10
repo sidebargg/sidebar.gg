@@ -322,6 +322,10 @@ h2.serif { font-size: clamp(40px, 5.4vw, 60px); }
 .shot.pair img { position: absolute; border-radius: 16px; filter: none; box-shadow: 0 24px 46px -10px rgba(8, 8, 26, 0.4); }
 .shot.pair img:first-child { width: 54%; left: 8%; top: 34px; transform: rotate(-3deg); }
 .shot.pair img:last-child { width: 58%; right: 7%; bottom: 36px; transform: rotate(3deg); }
+/* News tucked behind the X Breaking feed so both are clear at a glance. */
+.shot.feeds img { position: absolute; max-width: none; }
+.shot.feeds img.back { width: 58%; left: 6%; top: 28px; opacity: 0.92; filter: drop-shadow(0 16px 26px rgba(8, 8, 26, 0.22)); }
+.shot.feeds img.front { width: 64%; right: 6%; bottom: 26px; z-index: 2; filter: drop-shadow(0 26px 38px rgba(8, 8, 26, 0.36)) drop-shadow(0 4px 10px rgba(8, 8, 26, 0.18)); }
 
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
 .split div + div p { color: var(--ink-secondary); font-size: 17px; max-width: 30em; }
