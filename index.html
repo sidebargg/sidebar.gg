@@ -3,23 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>sidebar: the market, on the side</title>
 <meta name="description" content="A slim panel of live prices that floats beside your work on a Mac. Stocks, crypto, perps and prediction markets in one list, with news, X and the economic calendar underneath.">
+<link rel="canonical" href="https://sidebar.gg/">
+<meta property="og:type" content="website">
 <meta property="og:title" content="sidebar: the market, on the side">
 <meta property="og:description" content="A slim panel of live prices that floats beside your work. Stocks, crypto, perps and prediction markets in one list. Free for Mac.">
 <meta property="og:image" content="https://sidebar.gg/img/card.jpg">
 <meta property="og:url" content="https://sidebar.gg/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@sidebargg">
 <meta name="theme-color" content="#f5f5f1">
 <link rel="icon" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/icon.png">
 <link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Sidebar",
+  "operatingSystem": "macOS 14 or later",
+  "applicationCategory": "FinanceApplication",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "url": "https://sidebar.gg/",
+  "downloadUrl": "https://github.com/sidebargg/sidebar-releases/releases/latest/download/Sidebar.dmg",
+  "description": "A slim native Mac panel of live prices for stocks, crypto, perps, and prediction markets that floats beside your work."
+}
+</script>
 </head>
 <body>
 <div class="wrap">
     <header class="top">
-        <a class="brand" href="/" aria-label="sidebar"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="16" width="34" height="32" rx="7" fill="#1b1d33"/><rect x="44" y="8" width="16" height="48" rx="8" fill="#3d4bff"/></svg>sidebar</a>
+        <a class="brand" href="/" aria-label="sidebar"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="16" width="34" height="32" rx="7" fill="#1b1d33"/><rect x="44" y="8" width="16" height="48" rx="8" fill="#3d4bff"/></svg>sidebar</a>
         <nav>
             <a class="hide" href="#features">What it does</a>
             <a class="hide" href="/trust/">What it connects to</a>
@@ -33,78 +51,15 @@
             <h1 class="headline"><span>The market,</span><span><em>on the side.</em></span></h1>
             <p class="lede">A slim panel of live prices that floats beside your work. Stocks, crypto, perps and prediction markets in one list.</p>
             <!-- Every release carries its disk image under this name, so the link never changes. -->
-            <a class="button" id="download" href="https://github.com/sidebargg/sidebar-releases/releases/latest/download/Sidebar.dmg"><svg viewBox="0 0 14 17" fill="currentColor" aria-hidden="true"><path d="M11.67 9.02c-.02-1.92 1.57-2.85 1.64-2.9-.9-1.31-2.29-1.49-2.78-1.51-1.17-.12-2.31.7-2.91.7-.61 0-1.53-.69-2.52-.67-1.28.02-2.48.75-3.14 1.9-1.36 2.35-.35 5.82.96 7.72.65.93 1.41 1.97 2.41 1.93.97-.04 1.34-.62 2.51-.62 1.17 0 1.51.62 2.52.6 1.05-.02 1.71-.94 2.34-1.88.75-1.08 1.05-2.14 1.07-2.2-.02-.01-2.08-.8-2.1-3.07zM9.78 3.12c.53-.65.89-1.54.79-2.44-.77.03-1.72.52-2.27 1.16-.49.57-.93 1.49-.81 2.36.86.07 1.75-.43 2.29-1.08z"/></svg>Download for Mac</a>
-            <p class="small">Free · No account · Notarized by Apple · Liquid Glass on macOS 26, works on macOS 14 and later</p>
+            <a class="button" id="download" href="https://github.com/sidebargg/sidebar-releases/releases/latest/download/Sidebar.dmg"><svg width="14" height="17" viewBox="0 0 14 17" fill="currentColor" aria-hidden="true"><path d="M11.67 9.02c-.02-1.92 1.57-2.85 1.64-2.9-.9-1.31-2.29-1.49-2.78-1.51-1.17-.12-2.31.7-2.91.7-.61 0-1.53-.69-2.52-.67-1.28.02-2.48.75-3.14 1.9-1.36 2.35-.35 5.82.96 7.72.65.93 1.41 1.97 2.41 1.93.97-.04 1.34-.62 2.51-.62 1.17 0 1.51.62 2.52.6 1.05-.02 1.71-.94 2.34-1.88.75-1.08 1.05-2.14 1.07-2.2-.02-.01-2.08-.8-2.1-3.07zM9.78 3.12c.53-.65.89-1.54.79-2.44-.77.03-1.72.52-2.27 1.16-.49.57-.93 1.49-.81 2.36.86.07 1.75-.43 2.29-1.08z"/></svg>Download for Mac</a>
+            <p class="small">Free · 8.3 MB native Mac app · No account · Notarized by Apple · macOS 14 and later</p>
         </div>
 
         <!-- The app at work. The desk is a drawing; the panel on it is a photograph of the app. -->
         <div class="scene" role="img" aria-label="The sidebar panel floating at the right of a Mac desktop, beside a document: a list of nine tickers, each with its price, its change today and a small chart.">
-            <div class="margin-note" aria-hidden="true">stays put while you work<svg viewBox="0 0 36 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2C14.5 10.5 19.5 16.5 26 23"/><path d="M19.8 23.2L26.7 23.7L25.8 17"/></svg></div>
+            <div class="margin-note" aria-hidden="true">stays put while you work<svg width="36" height="28" viewBox="0 0 36 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2C14.5 10.5 19.5 16.5 26 23"/><path d="M19.8 23.2L26.7 23.7L25.8 17"/></svg></div>
             <div class="desk" aria-hidden="true">
-                <svg class="wallpaper" viewBox="0 0 1140 550" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <defs>
-                <linearGradient id="dusk-sky" x1="0.06" y1="0" x2="0.22" y2="1">
-                <stop offset="0%" stop-color="#2D4164" />
-                <stop offset="30%" stop-color="#4A6894" />
-                <stop offset="65%" stop-color="#7B97BC" />
-                <stop offset="100%" stop-color="#C4D3E3" />
-                </linearGradient>
-                <radialGradient id="dusk-horizon-glow" cx="58%" cy="84%" r="65%">
-                <stop offset="0%" stop-color="#ECF1F7" stop-opacity="0.78" />
-                <stop offset="46%" stop-color="#B0C4DC" stop-opacity="0.4" />
-                <stop offset="100%" stop-color="#4A6894" stop-opacity="0" />
-                </radialGradient>
-                <radialGradient id="dusk-upper-wash" cx="14%" cy="12%" r="52%">
-                <stop offset="0%" stop-color="#1E2F4D" stop-opacity="0.62" />
-                <stop offset="100%" stop-color="#2D4164" stop-opacity="0" />
-                </radialGradient>
-                <radialGradient id="dusk-channel-light" cx="68%" cy="38%" r="34%">
-                <stop offset="0%" stop-color="#B9CCE2" stop-opacity="0.52" />
-                <stop offset="100%" stop-color="#4A6894" stop-opacity="0" />
-                </radialGradient>
-                <linearGradient id="cloud-band-1" x1="0" y1="0" x2="1" y2="0.2">
-                <stop offset="0%" stop-color="#A8BDD6" stop-opacity="0.44" />
-                <stop offset="50%" stop-color="#E4ECF4" stop-opacity="0.5" />
-                <stop offset="100%" stop-color="#90A9C8" stop-opacity="0.26" />
-                </linearGradient>
-                <linearGradient id="ridge-far" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#4B668E" stop-opacity="0.54" />
-                <stop offset="100%" stop-color="#2E4364" stop-opacity="0.8" />
-                </linearGradient>
-                <linearGradient id="ridge-mid" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#334B6F" stop-opacity="0.66" />
-                <stop offset="100%" stop-color="#1C2C47" stop-opacity="0.9" />
-                </linearGradient>
-                <linearGradient id="ridge-near" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#203250" stop-opacity="0.78" />
-                <stop offset="100%" stop-color="#121E34" stop-opacity="0.94" />
-                </linearGradient>
-                <filter id="soft-paint" x="-12%" y="-12%" width="124%" height="124%">
-                <feGaussianBlur stdDeviation="22" />
-                </filter>
-                <filter id="gentle-blur" x="-8%" y="-8%" width="116%" height="116%">
-                <feGaussianBlur stdDeviation="8" />
-                </filter>
-                <filter id="canvas-grain">
-                <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" stitchTiles="stitch" />
-                <feColorMatrix type="saturate" values="0" />
-                </filter>
-                </defs>
-                <rect width="1140" height="550" fill="url(#dusk-sky)" />
-                <rect width="1140" height="550" fill="url(#dusk-upper-wash)" />
-                <rect width="1140" height="550" fill="url(#dusk-channel-light)" />
-                <rect width="1140" height="550" fill="url(#dusk-horizon-glow)" />
-                <g filter="url(#soft-paint)">
-                <path d="M-40 120 C160 72, 340 142, 570 98 C790 56, 955 128, 1180 82 L1180 185 C945 215, 760 175, 520 202 C280 230, 115 182, -40 205 Z" fill="url(#cloud-band-1)" />
-                <ellipse cx="140" cy="240" rx="220" ry="68" fill="#DCE5F0" fill-opacity="0.34" />
-                <ellipse cx="775" cy="215" rx="240" ry="74" fill="#DCE6F2" fill-opacity="0.38" />
-                <ellipse cx="640" cy="355" rx="460" ry="72" fill="#E8EEF5" fill-opacity="0.36" />
-                </g>
-                <path d="M0 364 C165 322, 330 344, 520 324 C710 304, 895 342, 1140 304 L1140 550 L0 550 Z" fill="url(#ridge-far)" filter="url(#gentle-blur)" />
-                <path d="M0 422 C210 388, 415 418, 650 386 C860 356, 995 388, 1140 370 L1140 550 L0 550 Z" fill="url(#ridge-mid)" filter="url(#gentle-blur)" />
-                <path d="M0 478 C260 448, 520 484, 780 450 C955 428, 1055 452, 1140 440 L1140 550 L0 550 Z" fill="url(#ridge-near)" />
-                <rect width="1140" height="550" filter="url(#canvas-grain)" opacity="0.042" />
-                </svg>
+                <img class="wallpaper" src="/img/wallpaper.jpg" width="1140" height="550" alt="" decoding="async">
                 <div class="menubar">
                     <div><b>Notes</b><span>File</span><span>Edit</span><span>Format</span><span>View</span></div>
                     <div class="clock"><svg width="13" height="13" viewBox="0 0 64 64" fill="currentColor"><rect x="4" y="16" width="34" height="32" rx="7" fill-opacity="0.45"/><rect x="44" y="8" width="16" height="48" rx="8"/></svg><span>Mon Dec 7</span><span>9:41 AM</span></div>
@@ -123,31 +78,31 @@
                     </div>
                 </div>
             </div>
-            <img class="panel" src="/img/app/panel.webp" width="400" height="474" alt="">
+            <img class="panel" src="/img/app/panel.webp" width="400" height="474" fetchpriority="high" alt="">
         </div>
 
         <!-- The launch film: wide, or square on a phone. It plays without sound while it is on
-             screen, and the button starts it again with sound. -->
+             screen, and tapping the film or button starts it again with sound. -->
         <section id="film">
             <p class="kicker">The film</p>
             <h2 class="serif">The whole idea, <em>in 18 seconds.</em></h2>
             <div class="film">
-                <video controls muted loop playsinline preload="none" aria-label="The sidebar film, 18 seconds long: the panel beside a document, its list of markets, the news and the calendar under it, a price alert, and the pictures it makes for posting.">
+                <video controls muted loop playsinline preload="none" poster="/img/film-wide.webp" aria-label="The sidebar film, 18 seconds long: the panel beside a document, its list of markets, the news and the calendar under it, a price alert, and the pictures it makes for posting.">
                     <source src="/video/film-square.mp4" type="video/mp4" media="(max-width: 700px)">
                     <source src="/video/film-wide.mp4" type="video/mp4">
                 </video>
             </div>
-            <p class="film-bar"><button class="button quiet" type="button" aria-pressed="false" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2h2.3L8 3.4v9.2L4.8 9.8H2.5z" fill="currentColor"/><path d="M10.6 5.6a3.4 3.4 0 0 1 0 4.8M12.6 3.8a6 6 0 0 1 0 8.4"/></svg><span>Play with sound</span></button></p>
+            <p class="film-bar"><button class="button quiet" type="button" aria-pressed="false" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2h2.3L8 3.4v9.2L4.8 9.8H2.5z" fill="currentColor"/><path d="M10.6 5.6a3.4 3.4 0 0 1 0 4.8M12.6 3.8a6 6 0 0 1 0 8.4"/></svg><span>Play with sound</span></button></p>
         </section>
 
         <section id="features">
             <p class="kicker">What it does</p>
             <h2 class="serif">One glance, <em>then back to work.</em></h2>
             <div class="features">
-                <div class="feature"><figure class="shot"><img src="/img/app/panel-compact.webp" width="340" height="294" loading="lazy" alt="The panel at its smallest: nine tickers, each with its price and its change today."></figure><h3>There when you want it</h3><p><kbd>⌃⌥⌘T</kbd> shows or hides the panel from any app, and you can change it in Settings. It floats over your windows and stays out of the Dock.</p></div>
+                <div class="feature"><figure class="shot"><img src="/img/app/panel-compact.webp" width="340" height="294" loading="lazy" alt="The panel at its smallest: nine tickers, each with its price and its change today."></figure><h3>There when you want it</h3><p>Press Control-Option-Command-T (<kbd>⌃⌥⌘T</kbd>) from any app to show or hide the panel, or change it in Settings. It floats over your windows and stays out of the Dock.</p></div>
                 <div class="feature"><figure class="shot"><img src="/img/app/panel-light.webp" width="300" height="356" loading="lazy" alt="The panel on a Mac in light mode, with a small chart for each of a cryptocurrency, a perp, three stocks, an index, gold and a prediction market."></figure><h3>Everything you follow</h3><p>Stocks with pre-market and after-hours trades, crypto, on-chain tokens, Hyperliquid perps, currencies, commodities, Polymarket and Kalshi. Light or dark: it matches your Mac, or you pick one.</p></div>
                 <div class="feature"><figure class="shot"><img class="cut" src="/img/app/news.webp" width="340" height="306" loading="lazy" alt="The feed under the panel, on News for the list: three headlines, each tagged with the ticker it is about."></figure><h3>What's moving it</h3><p>Headlines for your list, X's Home, a Breaking view of headline accounts, and the economic calendar with a countdown to the next release.</p></div>
-                <div class="feature"><figure class="shot foot"><img src="/img/app/details.webp" width="440" height="720" loading="lazy" alt="A ticker's window, lower half: a holding with what it has made, and under Alerts, a price alert set just above the price."></figure><h3>Alerts</h3><p>Set a level on any ticker and get a notification when the price crosses it.</p></div>
+                <div class="feature"><figure class="shot foot"><img src="/img/app/details.webp" width="440" height="720" loading="lazy" alt="A ticker's window, lower half: a holding with what it has made, and under Alerts, a price alert set just above the price."></figure><h3>Alerts</h3><p>Set price levels, 24-hour move targets, or fast-spike alerts on any ticker and get a macOS notification the moment it triggers.</p></div>
                 <div class="feature"><figure class="shot head"><img src="/img/app/positions.webp" width="400" height="474" loading="lazy" alt="The panel with holdings: what each has made under its name, and today's and the total profit at the top."></figure><h3>Positions and P&amp;L</h3><p>Add what you hold to see today's and total profit on each row and on the list. It never leaves your Mac.</p></div>
                 <div class="feature"><figure class="shot pair"><img src="/img/app/share-list.webp" width="360" height="374" loading="lazy" alt="A picture of the whole list, made for posting."><img src="/img/app/share-ticker.webp" width="360" height="283" loading="lazy" alt="A picture of one ticker with its chart, made for posting."></figure><h3>Made to share</h3><p>Copy a picture of a list or a ticker for a post, or a link that lets someone else add your list in one step.</p></div>
             </div>
@@ -168,8 +123,8 @@
 
         <section class="closing">
             <h2 class="serif">Put the market <em>on the side.</em></h2>
-            <a class="button" href="https://github.com/sidebargg/sidebar-releases/releases/latest/download/Sidebar.dmg"><svg viewBox="0 0 14 17" fill="currentColor" aria-hidden="true"><path d="M11.67 9.02c-.02-1.92 1.57-2.85 1.64-2.9-.9-1.31-2.29-1.49-2.78-1.51-1.17-.12-2.31.7-2.91.7-.61 0-1.53-.69-2.52-.67-1.28.02-2.48.75-3.14 1.9-1.36 2.35-.35 5.82.96 7.72.65.93 1.41 1.97 2.41 1.93.97-.04 1.34-.62 2.51-.62 1.17 0 1.51.62 2.52.6 1.05-.02 1.71-.94 2.34-1.88.75-1.08 1.05-2.14 1.07-2.2-.02-.01-2.08-.8-2.1-3.07zM9.78 3.12c.53-.65.89-1.54.79-2.44-.77.03-1.72.52-2.27 1.16-.49.57-.93 1.49-.81 2.36.86.07 1.75-.43 2.29-1.08z"/></svg>Download for Mac</a>
-            <p class="small">Free · macOS 14 or newer, Apple silicon or Intel · Signed and notarized by Apple · No account and no API keys</p>
+            <a class="button" href="https://github.com/sidebargg/sidebar-releases/releases/latest/download/Sidebar.dmg"><svg width="14" height="17" viewBox="0 0 14 17" fill="currentColor" aria-hidden="true"><path d="M11.67 9.02c-.02-1.92 1.57-2.85 1.64-2.9-.9-1.31-2.29-1.49-2.78-1.51-1.17-.12-2.31.7-2.91.7-.61 0-1.53-.69-2.52-.67-1.28.02-2.48.75-3.14 1.9-1.36 2.35-.35 5.82.96 7.72.65.93 1.41 1.97 2.41 1.93.97-.04 1.34-.62 2.51-.62 1.17 0 1.51.62 2.52.6 1.05-.02 1.71-.94 2.34-1.88.75-1.08 1.05-2.14 1.07-2.2-.02-.01-2.08-.8-2.1-3.07zM9.78 3.12c.53-.65.89-1.54.79-2.44-.77.03-1.72.52-2.27 1.16-.49.57-.93 1.49-.81 2.36.86.07 1.75-.43 2.29-1.08z"/></svg>Download for Mac</a>
+            <p class="small">Free · 8.3 MB native Swift app · macOS 14 or newer, Apple silicon or Intel · Signed and notarized by Apple</p>
         </section>
     </main>
 
@@ -185,46 +140,79 @@
 // starts it themselves, with the browser's own controls, and so does anyone without scripts.
 (() => {
     const film = document.querySelector(".film video"), sound = document.querySelector(".film-bar button");
-    if (!film || !sound || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!film) return;
+    if (matchMedia("(max-width: 700px)").matches) film.poster = "/img/film-square.webp";
+    if (!sound || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     film.controls = false;
+    film.classList.add("clickable");
     sound.hidden = false;
     const play = () => film.play().catch((error) => {
         // A browser that won't start it unasked (an iPhone saving its battery, say) shows its controls.
-        if (error.name === "NotAllowedError") { film.controls = true; sound.hidden = true; }
+        if (error.name === "NotAllowedError") { film.controls = true; film.classList.remove("clickable"); sound.hidden = true; }
     });
-    new IntersectionObserver(([entry]) => { entry.isIntersecting ? play() : film.pause(); }, { threshold: 0.4 }).observe(film);
-    sound.addEventListener("click", () => {
+    const toggleSound = () => {
         film.muted = !film.muted;
         if (!film.muted) { film.currentTime = 0; play(); }
         sound.setAttribute("aria-pressed", String(!film.muted));
         sound.querySelector("span").textContent = film.muted ? "Play with sound" : "Sound off";
+    };
+    new IntersectionObserver(([entry]) => { entry.isIntersecting ? play() : film.pause(); }, { threshold: 0.4 }).observe(film);
+    sound.addEventListener("click", toggleSound);
+    film.addEventListener("click", () => {
+        if (film.controls) return;
+        if (film.muted) { toggleSound(); } else if (film.paused) { play(); } else { film.pause(); }
     });
 })();
 
 // Sidebar is a Mac app, and most people first meet this page on a phone, where a disk image
 // is no use. There the download buttons hand the page to the phone's own share sheet, to
-// send to a Mac (AirDrop, a message to yourself, a reminder), or copy the link where the
-// phone has no share sheet. Without scripts the buttons stay as they are.
+// send to a Mac (AirDrop, a message to yourself, a reminder), or copy the link / email it
+// where an in-app browser restricts sharing. On Mac, show a brief 3-step install cue on click.
 (() => {
     const agent = navigator.userAgent;
     // An iPad says it is a Mac; its touch screen says otherwise.
     const onPhone = /iPhone|iPad|iPod|Android/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
-    if (!onPhone) return;
+    const buttons = document.querySelectorAll("a[href$='/Sidebar.dmg']");
+    if (!onPhone) {
+        buttons.forEach((button) => {
+            const note = button.classList.contains("button") ? button.nextElementSibling : null;
+            if (!note || !note.classList.contains("small")) return;
+            button.addEventListener("click", () => {
+                note.textContent = "Downloading Sidebar.dmg — open it, drag Sidebar to Applications, then press Control-Option-Command-T.";
+            });
+        });
+        return;
+    }
     const page = { title: "Sidebar", text: "Sidebar: the market, on the side. A free Mac app.", url: "https://sidebar.gg/" };
-    const send = async (note) => {
+    const mailto = "mailto:?subject=" + encodeURIComponent("Sidebar for Mac") + "&body=" + encodeURIComponent(page.text + "\n\n" + page.url);
+    const send = async (button, note, label) => {
+        if (navigator.share) {
+            try { await navigator.share(page); return; }
+            catch (error) { if (error && error.name === "AbortError") return; }
+        }
         try {
-            if (navigator.share) { await navigator.share(page); return; }
-            await navigator.clipboard.writeText(page.url);
-            if (note) note.textContent = "Link copied. Open it on your Mac to download Sidebar.";
-        } catch (error) { /* Closing the share sheet is not a failure. */ }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(page.url);
+                if (note) {
+                    note.textContent = "Link copied. Open sidebar.gg on your Mac to download Sidebar.";
+                } else if (label) {
+                    const prev = label.textContent;
+                    label.textContent = "Link copied";
+                    setTimeout(() => { label.textContent = prev; }, 2200);
+                }
+                return;
+            }
+        } catch (error) { /* Fall through to mailto when an in-app browser blocks clipboard. */ }
+        location.href = mailto;
+        if (note) note.textContent = "Open sidebar.gg on your Mac to download Sidebar.";
     };
-    document.querySelectorAll("a[href$='/Sidebar.dmg']").forEach((button) => {
+    buttons.forEach((button) => {
         const note = button.classList.contains("button") ? button.nextElementSibling : null;
         const label = [...button.childNodes].reverse().find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
         if (label) label.textContent = button.classList.contains("button") ? "Send to your Mac" : "Send to Mac";
         button.setAttribute("role", "button");
         if (note && note.classList.contains("small")) note.textContent = "Sidebar is a free Mac app. Send this page to your Mac to download it there.";
-        button.addEventListener("click", (event) => { event.preventDefault(); send(note); });
+        button.addEventListener("click", (event) => { event.preventDefault(); send(button, note, label); });
     });
 })();
 </script>

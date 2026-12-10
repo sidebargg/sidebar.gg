@@ -3,21 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>A Sidebar list</title>
 <meta name="description" content="A list of tickers shared from Sidebar. Open it in the app to add it to yours.">
 <meta name="robots" content="noindex">
+<meta property="og:type" content="website">
 <meta property="og:title" content="A list shared from Sidebar">
 <meta property="og:description" content="Open it in Sidebar to follow the same tickers.">
 <meta property="og:image" content="https://sidebar.gg/img/card.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@sidebargg">
 <link rel="icon" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/icon.png">
 <meta name="theme-color" content="#f5f5f1">
+<link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <div class="wrap">
     <header class="top">
-        <a class="brand" href="/" aria-label="sidebar"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="16" width="34" height="32" rx="7" fill="#1b1d33"/><rect x="44" y="8" width="16" height="48" rx="8" fill="#3d4bff"/></svg>sidebar</a>
+        <a class="brand" href="/" aria-label="sidebar"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="16" width="34" height="32" rx="7" fill="#1b1d33"/><rect x="44" y="8" width="16" height="48" rx="8" fill="#3d4bff"/></svg>sidebar</a>
         <nav><a href="/trust/">What it connects to</a></nav>
     </header>
 
@@ -27,9 +33,10 @@
         <div class="list" id="rows" hidden></div>
         <div class="actions">
             <a class="button" id="open" hidden>Open in Sidebar</a>
+            <button class="button quiet" id="copy-tags" type="button" hidden style="border:0;font-family:inherit;cursor:pointer">Copy tickers</button>
             <a class="button quiet" href="/">Get Sidebar</a>
         </div>
-        <p class="small" id="note" hidden>Sidebar shows the list first. Nothing is added until you choose to add it. The list is in the part of the link after #, which your browser doesn't send to this site.</p>
+        <p class="small" id="note" hidden>Already have Sidebar? Open in Sidebar shows the list before adding anything. New here? Get Sidebar for Mac first. The list lives after #, which your browser doesn't send to this site.</p>
         <noscript><p>This page needs JavaScript to read the list in the link.</p></noscript>
     </main>
 

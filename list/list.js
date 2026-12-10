@@ -80,14 +80,28 @@
     summary.textContent = count === 1 ? "One ticker, shared from Sidebar." : count + " tickers, shared from Sidebar.";
 
     var rows = document.getElementById("rows");
+    var cashtags = [];
     list.items.forEach(function (item) {
         var row = element("div", "row", "");
         var ticker = item.s.indexOf(":") >= 0 ? item.s.slice(item.s.indexOf(":") + 1) : item.s;
-        row.appendChild(element("span", "symbol", item.n && item.o ? item.o : ticker));
+        var label = item.n && item.o ? item.o : ticker;
+        row.appendChild(element("span", "symbol", label));
         row.appendChild(element("span", "name", item.n || ""));
         rows.appendChild(row);
+        if (!item.o && /^[A-Z0-9._\-]{1,16}$/.test(ticker)) { cashtags.push("$" + ticker); }
     });
     rows.hidden = false;
+
+    var copyTags = document.getElementById("copy-tags");
+    if (copyTags && cashtags.length && navigator.clipboard) {
+        copyTags.hidden = false;
+        copyTags.addEventListener("click", function () {
+            navigator.clipboard.writeText(cashtags.join(" ")).then(function () {
+                copyTags.textContent = "Copied!";
+                setTimeout(function () { copyTags.textContent = "Copy tickers"; }, 2000);
+            }, function () {});
+        });
+    }
 
     var open = document.getElementById("open");
     var note = document.getElementById("note");
@@ -97,7 +111,7 @@
     if (onPhone) {
         // Sidebar is a Mac app: a phone has nothing to open the list with, and its browser
         // answers an app link with an error. The link goes to the Mac instead, through the
-        // phone's own share sheet, or the clipboard where there is none.
+        // phone's own share sheet, clipboard, or email fallback where an in-app browser blocks both.
         open.textContent = "Send to your Mac";
         open.href = "#";
         open.setAttribute("role", "button");
@@ -105,10 +119,25 @@
         open.addEventListener("click", function (event) {
             event.preventDefault();
             var page = { title: document.title, url: location.href };
+            var fallbackMail = function () {
+                location.href = "mailto:?subject=" + encodeURIComponent(document.title) + "&body=" + encodeURIComponent(location.href);
+            };
+            var tryClipboard = function () {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(page.url).then(function () {
+                        note.textContent = "Link copied. Open it on your Mac to add the list.";
+                    }, fallbackMail);
+                } else {
+                    fallbackMail();
+                }
+            };
             if (navigator.share) {
-                navigator.share(page).catch(function () { /* Closing the share sheet is not a failure. */ });
-            } else if (navigator.clipboard) {
-                navigator.clipboard.writeText(page.url).then(function () { note.textContent = "Link copied. Open it on your Mac to add the list."; }, function () {});
+                navigator.share(page).catch(function (error) {
+                    if (error && error.name === "AbortError") { return; }
+                    tryClipboard();
+                });
+            } else {
+                tryClipboard();
             }
         });
     } else {

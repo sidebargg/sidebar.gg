@@ -3,21 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>What Sidebar connects to</title>
 <meta name="description" content="What Sidebar keeps on your Mac, every service it connects to and why, and how signing in to X works.">
+<link rel="canonical" href="https://sidebar.gg/trust/">
+<meta property="og:type" content="article">
 <meta property="og:title" content="What Sidebar connects to">
 <meta property="og:description" content="No account, nothing collected. Every service Sidebar connects to, and why.">
 <meta property="og:image" content="https://sidebar.gg/img/card.jpg">
+<meta property="og:url" content="https://sidebar.gg/trust/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@sidebargg">
 <link rel="icon" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/icon.png">
 <meta name="theme-color" content="#f5f5f1">
+<link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <div class="wrap">
     <header class="top">
-        <a class="brand" href="/" aria-label="sidebar"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="16" width="34" height="32" rx="7" fill="#1b1d33"/><rect x="44" y="8" width="16" height="48" rx="8" fill="#3d4bff"/></svg>sidebar</a>
-        <nav><a href="/">Home</a></nav>
+        <a class="brand" href="/" aria-label="sidebar"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="16" width="34" height="32" rx="7" fill="#1b1d33"/><rect x="44" y="8" width="16" height="48" rx="8" fill="#3d4bff"/></svg>sidebar</a>
+        <nav>
+            <a href="/">Home</a>
+            <a class="pill" href="https://github.com/sidebargg/sidebar-releases/releases/latest/download/Sidebar.dmg">Download</a>
+        </nav>
     </header>
 
     <main class="prose">
@@ -66,6 +77,8 @@
             <li>Updates are signed too, and Sidebar installs only an update that carries its maker's signature.</li>
             <li>It never asks for a wallet, a seed phrase, a broker login or an API key.</li>
         </ul>
+        <p>You can verify Apple's notarization and signature yourself after dragging Sidebar into Applications:</p>
+        <pre>spctl --assess --type execute --verbose /Applications/Sidebar.app</pre>
 
         <h2>Removing Sidebar</h2>
         <p>Choose <strong>Quit Sidebar</strong> from its menu-bar icon, then drag Sidebar from Applications to the Trash. Your lists stay in <code>~/Library/Application Support/Sidebar</code>; delete that folder as well to remove them.</p>
@@ -78,12 +91,52 @@
 
         <h2>Not advice</h2>
         <p>Market data comes from public sources and can be delayed or wrong. Accounts in the Breaking view relay headlines that are sometimes false, so confirm before you trade. Sidebar isn't investment advice.</p>
+
+        <div class="cta">
+            <a class="button" href="https://github.com/sidebargg/sidebar-releases/releases/latest/download/Sidebar.dmg"><svg width="14" height="17" viewBox="0 0 14 17" fill="currentColor" aria-hidden="true"><path d="M11.67 9.02c-.02-1.92 1.57-2.85 1.64-2.9-.9-1.31-2.29-1.49-2.78-1.51-1.17-.12-2.31.7-2.91.7-.61 0-1.53-.69-2.52-.67-1.28.02-2.48.75-3.14 1.9-1.36 2.35-.35 5.82.96 7.72.65.93 1.41 1.97 2.41 1.93.97-.04 1.34-.62 2.51-.62 1.17 0 1.51.62 2.52.6 1.05-.02 1.71-.94 2.34-1.88.75-1.08 1.05-2.14 1.07-2.2-.02-.01-2.08-.8-2.1-3.07zM9.78 3.12c.53-.65.89-1.54.79-2.44-.77.03-1.72.52-2.27 1.16-.49.57-.93 1.49-.81 2.36.86.07 1.75-.43 2.29-1.08z"/></svg>Download for Mac</a>
+            <span class="small" style="margin-top:0">Free · 8.3 MB · macOS 14+ · Notarized by Apple</span>
+        </div>
     </main>
 
     <footer>
         <a href="/">Home</a>
+        <a href="https://x.com/sidebargg">@sidebargg on X</a>
+        <a href="mailto:hello@sidebar.gg">hello@sidebar.gg</a>
         <span>Sidebar is not affiliated with X, Yahoo, or any exchange or data source it reads.</span>
     </footer>
 </div>
+<script>
+(() => {
+    const agent = navigator.userAgent;
+    const onPhone = /iPhone|iPad|iPod|Android/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
+    if (!onPhone) return;
+    const page = { title: "Sidebar", text: "Sidebar: the market, on the side. A free Mac app.", url: "https://sidebar.gg/" };
+    const mailto = "mailto:?subject=" + encodeURIComponent("Sidebar for Mac") + "&body=" + encodeURIComponent(page.text + "\n\n" + page.url);
+    document.querySelectorAll("a[href$='/Sidebar.dmg']").forEach((button) => {
+        const label = [...button.childNodes].reverse().find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+        if (label) label.textContent = button.classList.contains("button") ? "Send to your Mac" : "Send to Mac";
+        button.setAttribute("role", "button");
+        button.addEventListener("click", async (event) => {
+            event.preventDefault();
+            if (navigator.share) {
+                try { await navigator.share(page); return; }
+                catch (error) { if (error && error.name === "AbortError") return; }
+            }
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(page.url);
+                    if (label) {
+                        const prev = label.textContent;
+                        label.textContent = "Link copied";
+                        setTimeout(() => { label.textContent = prev; }, 2200);
+                    }
+                    return;
+                }
+            } catch (error) {}
+            location.href = mailto;
+        });
+    });
+})();
+</script>
 </body>
 </html>
